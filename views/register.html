@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | Sistem Surat FK UDINUS</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+
+<div class="form-container">
+  <div class="form-box">
+    <img src="/public/images/logo-fk.png" alt="Logo FK UDINUS">
+
+    <h2>REGISTER AKUN</h2>
+    <p>Buat akun untuk mengakses Sistem Permohonan Surat</p>
+
+    <div id="alertBox" class="alert"></div>
+
+    <input type="text" id="nama" placeholder="Nama Lengkap" required>
+    <input type="email" id="email" placeholder="Email UDINUS" required>
+    <input type="password" id="password" placeholder="Password (min 6 karakter)" required>
+
+    <button onclick="register()">DAFTAR</button>
+
+    <div class="form-links">
+      <p>Sudah punya akun? <a href="/login">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+async function register() {
+
+  const nama = document.getElementById("nama").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const alertBox = document.getElementById("alertBox");
+
+  if(!nama || !email || !password){
+    showAlert("error","Semua field wajib diisi");
+    return;
+  }
+
+  if(password.length < 6){
+    showAlert("error","Password minimal 6 karakter");
+    return;
+  }
+
+  try{
+
+    const res = await fetch("/api/register",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({nama,email,password})
+    });
+
+    const result = await res.json();
+
+    if(result.status){
+      showAlert("success","Registrasi berhasil! Mengalihkan ke login...");
+      setTimeout(()=>{
+        window.location.href="/login";
+      },1500);
+    }else{
+      showAlert("error", result.message || "Registrasi gagal");
+    }
+
+  }catch(err){
+    showAlert("error","Server error");
+  }
+}
+
+function showAlert(type,message){
+  const alertBox = document.getElementById("alertBox");
+  alertBox.style.display="block";
+  alertBox.className="alert " + type;
+  alertBox.innerText = message;
+}
+</script>
+
+</body>
+</html>

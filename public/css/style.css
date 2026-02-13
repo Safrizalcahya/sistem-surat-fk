@@ -1,0 +1,235 @@
+/* ================= ROOT VARIABLES ================= */
+:root{
+  --primary:#4f46e5;
+  --secondary:#06b6d4;
+  --orange:#f97316;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --warning:#f59e0b;
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --text:#1e293b;
+}
+
+/* ================= GLOBAL ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+a{
+  text-decoration:none;
+}
+
+/* ===================================================
+   AUTH PAGES (LOGIN / REGISTER / FORGOT)
+=================================================== */
+
+.form-container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  padding:20px;
+}
+
+.form-box{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  width:420px;
+  max-width:100%;
+  box-shadow:0 25px 50px rgba(0,0,0,0.25);
+  text-align:center;
+  animation:fadeUp 0.5s ease;
+}
+
+.form-box img{
+  width:80px;
+  margin-bottom:20px;
+}
+
+.form-box h2{
+  margin-bottom:10px;
+}
+
+.form-box p{
+  font-size:14px;
+  color:#64748b;
+  margin-bottom:20px;
+}
+
+.form-box input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  font-size:14px;
+}
+
+.form-box input:focus{
+  outline:none;
+  border-color:var(--primary);
+}
+
+.form-box button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.form-box button:hover{
+  background:#4338ca;
+}
+
+.form-links{
+  margin-top:15px;
+  font-size:14px;
+}
+
+.form-links a{
+  color:var(--primary);
+  font-weight:600;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.nav-menu a{
+  margin-left:25px;
+  font-weight:600;
+  color:var(--text);
+  transition:0.3s;
+}
+
+.nav-menu a:hover{
+  color:var(--primary);
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:70vh;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding-top:80px;
+}
+
+.hero-content{
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.08);
+  padding:40px;
+  border-radius:20px;
+}
+
+/* ================= FEATURES ================= */
+.features{
+  margin-top:-70px;
+  padding:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.feature-card{
+  background:var(--card);
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.05);
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.feature-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* ================= TABLE ================= */
+.enterprise-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.enterprise-table th,
+.enterprise-table td{
+  padding:14px;
+  border-bottom:1px solid #e2e8f0;
+  font-size:14px;
+}
+
+.enterprise-table th{
+  background:#f1f5f9;
+  font-weight:600;
+}
+
+/* ================= STATUS BADGE ================= */
+.status-badge{
+  padding:6px 14px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.badge-success{background:#dcfce7;color:#166534;}
+.badge-danger{background:#fee2e2;color:#991b1b;}
+.badge-warning{background:#fef9c3;color:#92400e;}
+.badge-wait{background:#e0e7ff;color:#3730a3;}
+
+/* ================= ALERT ================= */
+.alert{
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:15px;
+  font-size:14px;
+  display:none;
+}
+
+.alert.success{background:#dcfce7;color:#166534;}
+.alert.error{background:#fee2e2;color:#991b1b;}
+
+/* ================= FOOTER ================= */
+.footer{
+  text-align:center;
+  padding:20px;
+  color:#64748b;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}

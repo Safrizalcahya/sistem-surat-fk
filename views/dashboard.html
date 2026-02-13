@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Sistem Surat FK UDINUS</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:#f1f5f9;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  height:70px;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand img{
+  width:40px;
+}
+
+.brand h1{
+  font-size:16px;
+  font-weight:700;
+  color:#1e293b;
+}
+
+.nav-menu{
+  display:flex;
+  align-items:center;
+}
+
+.nav-menu a{
+  margin-left:20px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  color:#475569;
+  transition:0.2s;
+}
+
+.nav-menu a:hover{
+  color:#2563eb;
+}
+
+.btn-logout{
+  background:#ef4444;
+  color:white !important;
+  padding:8px 14px;
+  border-radius:6px;
+}
+
+.btn-logout:hover{
+  background:#dc2626;
+}
+
+/* ================= HERO ================= */
+.hero{
+  background:linear-gradient(135deg,#1e3a8a,#0f172a);
+  color:white;
+  padding:80px 40px;
+  text-align:center;
+}
+
+.hero h2{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  opacity:0.8;
+  margin-bottom:25px;
+}
+
+.hero-btn{
+  padding:12px 24px;
+  background:#f59e0b;
+  border-radius:8px;
+  text-decoration:none;
+  color:white;
+  font-weight:600;
+}
+
+.hero-btn:hover{
+  background:#d97706;
+}
+
+/* ================= FEATURES ================= */
+.features{
+  margin-top:-40px;
+  padding:0 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.feature-card{
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+  cursor:pointer;
+  transition:0.25s;
+}
+
+.feature-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.08);
+}
+
+.feature-icon{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.feature-card h3{
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.feature-card p{
+  font-size:13px;
+  color:#64748b;
+}
+
+/* ================= TABLE ================= */
+.dashboard-container{
+  padding:50px 40px;
+}
+
+.dashboard-title{
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:20px;
+  color:#1e293b;
+}
+
+.table-card{
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:14px;
+  text-align:left;
+  font-size:14px;
+}
+
+th{
+  background:#f8fafc;
+}
+
+tr:not(:last-child){
+  border-bottom:1px solid #e2e8f0;
+}
+
+/* ================= BADGE ================= */
+.badge{
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.wait{background:#fef3c7;color:#92400e;}
+.success{background:#d1fae5;color:#065f46;}
+.danger{background:#fee2e2;color:#991b1b;}
+.warning{background:#fff3cd;color:#92400e;}
+
+.footer{
+  text-align:center;
+  padding:20px;
+  font-size:13px;
+  color:#64748b;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="brand">
+    <img src="/public/images/logo-fk.png">
+    <h1>Sistem Surat FK UDINUS</h1>
+  </div>
+
+  <div class="nav-menu">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pengajuan">Ajukan Surat</a>
+    <a href="/tracking">Tracking</a>
+    <a href="/notifikasi">Notifikasi</a>
+    <a href="/arsip">Arsip</a>
+    <a href="#" onclick="logout()" class="btn-logout">Logout</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h2 id="welcomeText">Memuat...</h2>
+  <p>Sistem Digital Permohonan Surat Fakultas Kedokteran UDINUS</p>
+  <a href="/pengajuan" class="hero-btn">Ajukan Surat Sekarang</a>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature-card" onclick="location.href='/pengajuan'">
+    <div class="feature-icon">⚡</div>
+    <h3>Proses Cepat</h3>
+    <p>Ajukan berbagai jenis surat dengan cepat.</p>
+  </div>
+
+  <div class="feature-card" onclick="location.href='/tracking'">
+    <div class="feature-icon">📌</div>
+    <h3>Tracking Status</h3>
+    <p>Lihat status pengajuan.</p>
+  </div>
+
+  <div class="feature-card" onclick="location.href='/notifikasi'">
+    <div class="feature-icon">🔔</div>
+    <h3>Notifikasi</h3>
+    <p>Update otomatis jika disetujui.</p>
+  </div>
+
+  <div class="feature-card" onclick="location.href='/arsip'">
+    <div class="feature-icon">📂</div>
+    <h3>Arsip Digital</h3>
+    <p>Semua riwayat tersimpan rapi.</p>
+  </div>
+</section>
+
+<!-- TABLE -->
+<div class="dashboard-container">
+  <div class="dashboard-title">Riwayat Pengajuan</div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Tipe Surat</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="riwayatBody">
+        <tr>
+          <td colspan="3">Memuat data...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="footer">
+  © 2026 Fakultas Kedokteran UDINUS
+</div>
+
+<script>
+async function loadSession(){
+  const res = await fetch("/api/session");
+  const data = await res.json();
+  if(!data.status) return location.href="/login";
+  document.getElementById("welcomeText").innerText =
+    "Selamat Datang, " + data.user.nama + " 👋";
+}
+setInterval(loadRiwayat, 5000); // refresh tiap 5 detik
+
+async function loadRiwayat(){
+  const res = await fetch("/api/riwayat");
+  const result = await res.json();
+  const body = document.getElementById("riwayatBody");
+
+  if(!result.status || result.data.length===0){
+    body.innerHTML="<tr><td colspan='3'>Belum ada pengajuan.</td></tr>";
+    return;
+  }
+
+  let html="";
+  result.data.forEach(item=>{
+    let cls="wait";
+    if(item.status==="Disetujui") cls="success";
+    if(item.status==="Ditolak") cls="danger";
+    if(item.status==="Perlu Revisi") cls="warning";
+
+    html+=`
+      <tr>
+        <td>${new Date(item.tanggal_pengajuan).toLocaleString()}</td>
+        <td>${item.tipe_surat}</td>
+        <td><span class="badge ${cls}">${item.status}</span></td>
+      </tr>
+    `;
+  });
+
+  body.innerHTML=html;
+}
+
+async function logout(){
+  await fetch("/api/logout",{method:"POST"});
+  location.href="/login";
+}
+
+loadSession();
+loadRiwayat();
+</script>
+
+</body>
+</html>

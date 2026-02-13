@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel | FK UDINUS</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+
+  <style>
+    .admin-layout{
+      display:flex;
+      height:100vh;
+    }
+
+    .sidebar{
+      width:250px;
+      background:#0f172a;
+      color:white;
+      padding:20px;
+    }
+
+    .sidebar h2{
+      margin-bottom:25px;
+    }
+
+    .sidebar button{
+      display:block;
+      width:100%;
+      margin-bottom:12px;
+      padding:10px;
+      border:none;
+      background:#1e293b;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      text-align:left;
+    }
+
+    .sidebar button:hover{
+      background:#334155;
+    }
+
+    .content{
+      flex:1;
+      padding:30px;
+      background:#f1f5f9;
+      overflow:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    th,td{
+      padding:12px;
+      border-bottom:1px solid #e2e8f0;
+      font-size:14px;
+    }
+
+    th{
+      background:#e2e8f0;
+      text-align:left;
+    }
+
+    .btn{
+      padding:6px 10px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:12px;
+    }
+
+    .green{background:#16a34a;color:white;}
+    .red{background:#dc2626;color:white;}
+    .orange{background:#f59e0b;color:white;}
+    .blue{background:#3b82f6;color:white;}
+
+    .sidebar{
+    width:250px;
+    background:#0f172a;
+    color:white;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between; /* ini bikin logout di bawah */
+    }
+
+    .logout-area{
+      margin-top:auto;
+    }
+
+    .logout-btn{
+      width:100%;
+      background:#dc2626;
+    }
+
+    .logout-btn:hover{
+      background:#b91c1c;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <div class="sidebar">
+  <div>
+    <h2>Admin FK</h2>
+
+    <button onclick="loadSurat()">Surat Masuk</button>
+    <button onclick="loadUsers()">Manajemen Pengguna</button>
+  </div>
+
+  <div class="logout-area">
+    <button onclick="confirmLogout()" class="logout-btn">
+      Logout
+    </button>
+  </div>
+</div>
+
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div id="mainContent">
+      <h2>Selamat Datang Admin</h2>
+      <p>Pilih menu di samping untuk mengelola sistem.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+/* ================================
+   LOAD SURAT MASUK
+================================ */
+async function loadSurat(){
+
+  const res = await fetch("/api/admin/pengajuan");
+  const result = await res.json();
+
+  if(!result.status){
+    window.location.href="/login";
+    return;
+  }
+
+  let html = `
+    <h2>Surat Masuk</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama User</th>
+          <th>Tipe Surat</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  result.data.forEach(item=>{
+
+    html += `
+      <tr>
+        <td>${item.nama}</td>
+        <td>${item.tipe_surat}</td>
+        <td>${item.status}</td>
+        <td>
+          <button class="btn green"
+            onclick="updateStatus(${item.id},'Disetujui')">Approve</button>
+
+          <button class="btn red"
+            onclick="updateStatus(${item.id},'Ditolak')">Tolak</button>
+
+          <button class="btn orange"
+            onclick="revisi(${item.id})">Revisi</button>
+
+          <button class="btn blue"
+            onclick="lihatDetail(${item.id})">Detail</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  html += `</tbody></table>`;
+
+  document.getElementById("mainContent").innerHTML = html;
+}
+
+/* ================================
+   DETAIL PENGAJUAN
+================================ */
+async function lihatDetail(id){
+
+  const res = await fetch("/api/admin/detail/" + id);
+  const result = await res.json();
+
+  if(!result.status){
+    alert("Data tidak ditemukan");
+    return;
+  }
+
+  const data = result.data;
+  const detail = JSON.parse(data.data_form || "{}");
+
+  let html = `
+    <h2>Detail Pengajuan</h2>
+    <div style="background:white;padding:20px;border-radius:12px;">
+      <p><b>User:</b> ${data.nama}</p>
+      <p><b>Tipe Surat:</b> ${data.tipe_surat}</p>
+      <p><b>Status:</b> ${data.status}</p>
+      <hr>
+  `;
+
+  for(let key in detail){
+    html += `<p><b>${key.replaceAll("_"," ")}:</b> ${detail[key]}</p>`;
+  }
+
+  html += `
+      <br>
+      <button class="btn blue" onclick="loadSurat()">Kembali</button>
+    </div>
+  `;
+
+  document.getElementById("mainContent").innerHTML = html;
+}
+
+/* ================================
+   UPDATE STATUS
+================================ */
+async function updateStatus(id, status){
+
+  if(!confirm("Yakin ubah status menjadi " + status + " ?")) return;
+
+  const res = await fetch("/api/admin/update-status",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ id, status })
+  });
+
+  const result = await res.json();
+
+  if(result.status){
+    alert("Status berhasil diperbarui");
+    loadSurat();
+  }
+}
+
+/* ================================
+   REVISI
+================================ */
+async function revisi(id){
+
+  const catatan = prompt("Masukkan catatan revisi:");
+  if(!catatan) return;
+
+  await fetch("/api/admin/revisi",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ id, catatan })
+  });
+
+  loadSurat();
+}
+
+/* ================================
+   LOAD USERS
+================================ */
+async function loadUsers(){
+
+  const res = await fetch("/api/admin/users");
+  const result = await res.json();
+
+  if(!result.status){
+    window.location.href="/login";
+    return;
+  }
+
+  let html = `
+    <h2>Manajemen Pengguna</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  result.data.forEach(user=>{
+    html += `
+      <tr>
+        <td>${user.nama}</td>
+        <td>${user.email}</td>
+        <td>
+          <button class="btn orange"
+            onclick="resetUser(${user.id})">Reset Password</button>
+        </td>
+      </tr>
+    `;
+  });
+
+  html += `</tbody></table>`;
+
+  document.getElementById("mainContent").innerHTML = html;
+}
+
+/* ================================
+   RESET PASSWORD
+================================ */
+async function resetUser(id){
+
+  const pass = prompt("Masukkan password baru (min 6 karakter):");
+  if(!pass) return;
+
+  const res = await fetch("/api/admin/reset-user",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ id, newPassword: pass })
+  });
+
+  const result = await res.json();
+
+  if(result.status){
+    alert("Password berhasil direset");
+  } else {
+    alert("Gagal reset password");
+  }
+}
+
+/* ================================
+   LOGOUT
+================================ */
+function confirmLogout(){
+
+  const yakin = confirm("Yakin ingin keluar dari Admin Panel?");
+
+  if(!yakin) return;
+
+  fetch("/api/logout",{method:"POST"})
+    .then(()=> {
+      window.location.href="/login";
+    });
+
+}
+
+
+</script>
+</body>
+</html>

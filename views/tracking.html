@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracking | Sistem Surat FK UDINUS</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#f1f5f9;}
+
+/* NAVBAR */
+.navbar{
+  height:70px;background:white;display:flex;
+  justify-content:space-between;align-items:center;
+  padding:0 40px;box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:40px;}
+.brand h1{font-size:16px;font-weight:700;color:#1e293b;}
+.nav-menu{display:flex;align-items:center;}
+.nav-menu a{margin-left:20px;text-decoration:none;font-size:14px;font-weight:600;color:#475569;}
+.nav-menu a:hover{color:#2563eb;}
+.btn-logout{background:#ef4444;color:white!important;padding:8px 14px;border-radius:6px;}
+.btn-logout:hover{background:#dc2626;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#1e3a8a,#0f172a);
+  color:white;padding:70px 40px;text-align:center;
+}
+.hero h2{font-size:26px;margin-bottom:8px;}
+.hero p{opacity:0.8;}
+
+/* CONTENT */
+.container{padding:50px 40px;}
+.card{
+  background:white;border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+  padding:20px;
+}
+
+.status-box{
+  padding:18px;border-radius:12px;margin-bottom:15px;
+  border-left:6px solid #ccc;background:#f8fafc;
+}
+
+.badge{
+  padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;
+}
+.wait{background:#fef3c7;color:#92400e;}
+.success{background:#d1fae5;color:#065f46;}
+.danger{background:#fee2e2;color:#991b1b;}
+.warning{background:#fff3cd;color:#92400e;}
+
+.footer{text-align:center;padding:20px;color:#64748b;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="brand">
+    <img src="/public/images/logo-fk.png">
+    <h1>Sistem Surat FK UDINUS</h1>
+  </div>
+  <div class="nav-menu">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pengajuan">Ajukan Surat</a>
+    <a href="/tracking">Tracking</a>
+    <a href="/notifikasi">Notifikasi</a>
+    <a href="/arsip">Arsip</a>
+    <a href="#" onclick="logout()" class="btn-logout">Logout</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h2>Tracking Status Pengajuan</h2>
+  <p>Lihat apakah pengajuan sudah diverifikasi admin</p>
+</section>
+
+<div class="container">
+  <div class="card" id="trackingContainer">
+    Memuat data...
+  </div>
+</div>
+
+<div class="footer">© 2026 Fakultas Kedokteran UDINUS</div>
+
+<script>
+async function loadTracking(){
+  const res = await fetch("/api/riwayat");
+  const result = await res.json();
+  const container = document.getElementById("trackingContainer");
+
+  if(!result.status || result.data.length===0){
+    container.innerHTML="Belum ada pengajuan.";
+    return;
+  }
+
+  let html="";
+  result.data.forEach(item=>{
+    let cls="wait";
+    if(item.status==="Disetujui") cls="success";
+    if(item.status==="Ditolak") cls="danger";
+    if(item.status==="Perlu Revisi") cls="warning";
+
+    html+=`
+      <div class="status-box">
+        <strong>${item.tipe_surat}</strong><br><br>
+        Status: <span class="badge ${cls}">${item.status}</span><br>
+        Tanggal: ${new Date(item.tanggal_pengajuan).toLocaleString()}
+      </div>
+    `;
+  });
+
+  container.innerHTML=html;
+}
+
+async function logout(){
+  await fetch("/api/logout",{method:"POST"});
+  location.href="/login";
+}
+
+loadTracking();
+</script>
+
+</body>
+</html>

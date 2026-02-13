@@ -1,0 +1,23 @@
+{
+  "name": "surat-fk",
+  "version": "1.0.0",
+  "description": "Sistem Permohonan Surat FK UDINUS - Final",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "author": "FK UDINUS",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.7.0",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "express-session": "^1.17.3",
+    "multer": "^2.0.2",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.18.0",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsip Digital | Sistem Surat FK UDINUS</title>
+<style>
+/* STYLE SAMA */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{background:#f1f5f9;}
+.navbar{height:70px;background:white;display:flex;justify-content:space-between;align-items:center;padding:0 40px;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:40px;}
+.brand h1{font-size:16px;font-weight:700;color:#1e293b;}
+.nav-menu{display:flex;align-items:center;}
+.nav-menu a{margin-left:20px;text-decoration:none;font-size:14px;font-weight:600;color:#475569;}
+.nav-menu a:hover{color:#2563eb;}
+.btn-logout{background:#ef4444;color:white!important;padding:8px 14px;border-radius:6px;}
+.hero{background:linear-gradient(135deg,#1e3a8a,#0f172a);color:white;padding:70px 40px;text-align:center;}
+.container{padding:50px 40px;}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,0.05);}
+th,td{padding:14px;text-align:left;}
+th{background:#f8fafc;}
+tr:not(:last-child){border-bottom:1px solid #e2e8f0;}
+.footer{text-align:center;padding:20px;color:#64748b;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="brand">
+    <img src="/public/images/logo-fk.png">
+    <h1>Sistem Surat FK UDINUS</h1>
+  </div>
+  <div class="nav-menu">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/pengajuan">Ajukan Surat</a>
+    <a href="/tracking">Tracking</a>
+    <a href="/notifikasi">Notifikasi</a>
+    <a href="/arsip">Arsip</a>
+    <a href="#" onclick="logout()" class="btn-logout">Logout</a>
+  </div>
+</div>
+
+<section class="hero">
+  <h2>Arsip Digital</h2>
+  <p>Riwayat lengkap semua permohonan Anda</p>
+</section>
+
+<div class="container">
+  <table>
+    <thead>
+      <tr>
+        <th>Tanggal</th>
+        <th>Tipe Surat</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="arsipBody">
+      <tr><td colspan="3">Memuat data...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">© 2026 Fakultas Kedokteran UDINUS</div>
+
+<script>
+async function loadArsip(){
+  const res = await fetch("/api/riwayat");
+  const result = await res.json();
+  const body = document.getElementById("arsipBody");
+
+  if(!result.status || result.data.length===0){
+    body.innerHTML="<tr><td colspan='3'>Belum ada arsip.</td></tr>";
+    return;
+  }
+
+  let html="";
+  result.data.forEach(item=>{
+    html+=`
+      <tr>
+        <td>${new Date(item.tanggal_pengajuan).toLocaleString()}</td>
+        <td>${item.tipe_surat}</td>
+        <td>${item.status}</td>
+      </tr>
+    `;
+  });
+
+  body.innerHTML=html;
+}
+
+async function logout(){
+  await fetch("/api/logout",{method:"POST"});
+  location.href="/login";
+}
+
+loadArsip();
+</script>
+
+</body>
+</html>

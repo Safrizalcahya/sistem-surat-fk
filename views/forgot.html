@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reset Password | Sistem Surat FK UDINUS</title>
+  <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+
+<div class="form-container">
+  <div class="form-box">
+    <img src="/public/images/logo-fk.png" alt="Logo FK UDINUS">
+
+    <h2>RESET PASSWORD</h2>
+    <p>Masukkan email dan password baru</p>
+
+    <div id="alertBox" class="alert"></div>
+
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="newPassword" placeholder="Password Baru (min 6 karakter)" required>
+
+    <button onclick="resetPassword()">RESET PASSWORD</button>
+
+    <div class="form-links">
+      <p><a href="/login">Kembali ke Login</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="/public/js/main.js"></script>
+<script>
+async function resetPassword() {
+  const email = document.getElementById("email").value;
+  const newPassword = document.getElementById("newPassword").value;
+
+  const result = await postData("/api/reset-password", { email, newPassword });
+
+  if (result.status) {
+    showAlert("success", result.message);
+    setTimeout(() => window.location.href = "/login", 1500);
+  } else {
+    showAlert("error", result.message);
+  }
+}
+</script>
+
+</body>
+</html>

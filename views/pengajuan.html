@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengajuan Surat | FK UDINUS</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#1e3a8a,#0f172a);
+}
+.wrapper{
+  max-width:900px;
+  margin:60px auto;
+  background:white;
+  border-radius:20px;
+  padding:40px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.25);
+}
+.progress{
+  height:6px;
+  background:#e2e8f0;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:#1e3a8a;
+  transition:.4s;
+}
+input, select{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+}
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn-primary{background:#1e3a8a;color:white;}
+.btn-secondary{background:#e2e8f0;}
+.btn-danger{background:#dc2626;color:white;}
+.upload-box{
+  border:2px dashed #94a3b8;
+  padding:30px;
+  text-align:center;
+  border-radius:15px;
+  cursor:pointer;
+  margin-bottom:15px;
+}
+.upload-box:hover{background:#f1f5f9;}
+.summary{
+  background:#f8fafc;
+  padding:20px;
+  border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<h2>Form Pengajuan Surat</h2>
+
+<form id="formPengajuan">
+
+<!-- STEP 1 -->
+<div id="step1">
+  <select id="tipeSurat" required>
+    <option value="">-- Pilih Tipe Surat --</option>
+    <option>Surat Tugas Pengabdian</option>
+    <option>Surat Tugas Penelitian</option>
+    <option>Kepesertaan Seminar/Narasumber</option>
+    <option>Surat Tugas Penulisan Jurnal/Artikel/Buku</option>
+    <option>Surat Tugas Umum</option>
+  </select>
+
+    <button type="button" onclick="nextStep()">Lanjut</button>
+      <button 
+      type="button" 
+      onclick="window.location.href='/dashboard'" 
+      style="background:#dc2626;color:white;">
+      Kembali ke Dashboard
+    </button>
+</div>
+<!-- STEP 2 -->
+<div id="step2" style="display:none;">
+  <div id="dynamicFields"></div>
+
+  <button type="button" onclick="prevStep()">Kembali</button>
+  <button type="button" onclick="generateSummary()">Lanjut</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" style="display:none;">
+  <div id="summaryContent"></div>
+
+  <button type="button" onclick="prevStep()">Kembali</button>
+  <button type="submit">Kirim Pengajuan</button>
+</div>
+
+</form>
+</div>
+
+</body>
+
+<script>
+
+let currentStep = 1;
+let formObject = {};
+
+function nextStep(){
+
+  const tipe = document.getElementById("tipeSurat").value;
+
+  if(!tipe){
+    alert("Pilih tipe surat dahulu");
+    return;
+  }
+
+  renderFields(tipe);
+
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="block";
+
+  currentStep = 2;
+}
+
+function prevStep(){
+
+  if(currentStep === 2){
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step1").style.display="block";
+    currentStep = 1;
+  } else {
+    document.getElementById("step3").style.display="none";
+    document.getElementById("step2").style.display="block";
+    currentStep = 2;
+  }
+
+}
+
+const fields = {
+
+"Surat Tugas Pengabdian": [
+  {id:"nama_dosen", label:"Nama Dosen yang Terlibat"},
+  {id:"npp_dosen", label:"NPP Dosen yang Terlibat"},
+  {id:"nama_mahasiswa", label:"Nama Mahasiswa yang Terlibat"},
+  {id:"nim_mahasiswa", label:"NIM Mahasiswa yang Terlibat"},
+  {id:"judul_pengabdian", label:"Judul Pengabdian Beserta Tempatnya"},
+  {id:"tanggal_pengabdian", label:"Tanggal Pengabdian", type:"date"}
+],
+
+"Surat Tugas Penelitian": [
+  {id:"nama_dosen", label:"Nama Dosen yang Terlibat"},
+  {id:"npp_dosen", label:"NPP Dosen yang Terlibat"},
+  {id:"nama_mahasiswa", label:"Nama Mahasiswa yang Terlibat"},
+  {id:"nim_mahasiswa", label:"NIM Mahasiswa yang Terlibat"},
+  {id:"judul_penelitian", label:"Judul Penelitian"},
+  {id:"tempat_penelitian", label:"Tempat Penelitian"},
+  {id:"tanggal_penelitian", label:"Tanggal Penelitian", type:"date"}
+],
+
+"Kepesertaan Seminar/Narasumber": [
+  {id:"npp", label:"NPP"},
+  {id:"nama_lengkap", label:"Nama Lengkap beserta Gelar"},
+  {id:"jenis_kepersertaan", label:"Jenis Kepesertaan", type:"select", options:["Peserta","Narasumber"]},
+  {id:"tema_seminar", label:"Tema Seminar"},
+  {id:"penyelenggara", label:"Penyelenggara Seminar"},
+  {id:"tempat", label:"Tempat Seminar"},
+  {id:"tanggal", label:"Tanggal Penyelenggaraan", type:"date"}
+],
+
+"Surat Tugas Penulisan Jurnal/Artikel/Buku": [
+  {id:"nama", label:"Nama"},
+  {id:"npp", label:"NPP"},
+  {id:"bentuk_publikasi", label:"Bentuk Publikasi"},
+  {id:"judul_karya", label:"Judul Artikel/Buku/Modul"},
+  {id:"status_penulisan", label:"Status Penulisan"},
+  {id:"link_dokumen", label:"Link Dokumen"},
+  {id:"doi", label:"DOI"},
+  {id:"nama_jurnal", label:"Nama Jurnal/Penerbit"},
+  {id:"volume_jurnal", label:"Volume Jurnal"},
+  {id:"terindex", label:"Terindex"},
+  {id:"tahun", label:"Tahun"},
+  {id:"penulis_pertama", label:"Nama Penulis Pertama"},
+  {id:"anggota_penulis", label:"Nama Anggota Penulis"},
+  {id:"mahasiswa_terlibat", label:"Nama dan NIM Mahasiswa Terlibat"}
+],
+
+"Surat Tugas Umum": [
+  {id:"nama_lengkap", label:"Nama Lengkap"},
+  {id:"npp_nim", label:"NPP / NIM"},
+  {id:"event", label:"Event / Kegiatan"},
+  {id:"tanggal_event", label:"Tanggal Event", type:"date"},
+  {id:"jenis_kepersertaan", label:"Jenis Kepesertaan", type:"select", options:["Pendamping","Peserta"]},
+  {id:"mahasiswa_terlibat", label:"Nama Mahasiswa Terlibat"},
+  {id:"dosen_terlibat", label:"Nama Dosen Terlibat"}
+]
+
+};
+
+function renderFields(tipe){
+
+  const container = document.getElementById("dynamicFields");
+  container.innerHTML = "";
+
+  if(!fields[tipe]) return;
+
+  fields[tipe].forEach(field=>{
+
+    let html = `<label style="font-weight:600">${field.label}</label>`;
+
+    if(field.type === "date"){
+      html += `<input type="date" id="${field.id}" required>`;
+    } else {
+      html += `<input type="text" id="${field.id}" required>`;
+    }
+
+    container.innerHTML += html;
+  });
+
+  
+}
+
+function generateSummary(){
+
+  const inputs = document.querySelectorAll("#dynamicFields input");
+
+  formObject = {};
+  let kosong = false;
+
+  inputs.forEach(i=>{
+    if(!i.value.trim()) kosong = true;
+    formObject[i.id] = i.value;
+  });
+
+  if(kosong){
+    alert("Semua field wajib diisi");
+    return;
+  }
+
+  let html = "<h3>Ringkasan Pengajuan</h3><hr>";
+
+  for(const key in formObject){
+    html += `<b>${key}</b> : ${formObject[key]}<br>`;
+  }
+
+  document.getElementById("summaryContent").innerHTML = html;
+
+  document.getElementById("step2").style.display="none";
+  document.getElementById("step3").style.display="block";
+
+  currentStep = 3;
+}
+
+document.getElementById("formPengajuan")
+.addEventListener("submit", async function(e){
+
+  e.preventDefault();
+
+  const tipe = document.getElementById("tipeSurat").value;
+
+  const res = await fetch("/api/pengajuan", {
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body: JSON.stringify({
+      tipe_surat: tipe,
+      data_form: JSON.stringify(formObject),
+      lampiran: formObject.lampiran
+    })
+  });
+
+  const result = await res.json();
+
+  if(result.status){
+    alert("Pengajuan berhasil dikirim!");
+    window.location="/dashboard";
+  } else {
+    alert(result.message);
+  }
+
+});
+
+</script>
+
+</body>
+</html>
